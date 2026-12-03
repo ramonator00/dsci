@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Lokale Entwicklungs- und Laufartefakte
+.DS_Store
+.idea/
+training_output/*/matplotlib_cache/

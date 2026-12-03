@@ -1,0 +1,5 @@
+# Gemeinsame Umgebung für Training und Objektfreistellung (Python 3.11/3.12).
+-r requirements-training.txt
+scikit-image>=0.24,<0.26
+scipy>=1.13,<2
+progressbar2>=4.5,<5
