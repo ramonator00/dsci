@@ -34,6 +34,7 @@ vorgegebene_Anzahl_Epochen = 40  # Startwert aus dem Notebook, noch kein Optimum
 
 
 def arguments():
+    """Lies und prüfe die Kommandozeilenoptionen für einen Trainingslauf."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--input', type=Path, default=ROOT / 'Ausschnitte')
     parser.add_argument('--output', type=Path, default=ROOT / 'training_output')
@@ -67,10 +68,12 @@ def arguments():
 
 
 def save_json(path, data):
+    """Speichere eine Konfiguration oder Metrik als lesbares JSON."""
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding='utf-8')
 
 
 def save_csv(path, rows):
+    """Speichere eine nicht leere Liste gleichartiger Datensätze als CSV."""
     with path.open('w', newline='', encoding='utf-8') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -173,6 +176,7 @@ def make_model(tf, image_size, num_classes, architecture):
 
 def plot_history(history, target, plt):
     # Dieselben vier Kurven wie im Notebook, zur Lesbarkeit auf zwei Achsen.
+    """Zeige Accuracy und Loss für Training und Validierung."""
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
     for ax, metric, label in zip(axes, ('accuracy', 'loss'), ('Genauigkeit', 'Verlust')):
         for prefix, name in (('', 'Training'), ('val_', 'Validierung')):
@@ -231,7 +235,13 @@ def evaluate(model, dataset, classes, directory, plt, np, pd):
     return metrics
 
 
-def train(args, run, records):
+def train(args, run, records, model_factory=None):
+    """Trainiere die konfigurierten Modelle und speichere deren Ergebnisse.
+
+    model_factory erlaubt Vergleichsarchitekturen, ohne das Modul zu verändern.
+    """
+    if model_factory is None:
+        model_factory = make_model
     # Erst hier importieren: --help und --prepare-only benötigen kein TensorFlow.
     os.environ.setdefault('TF_CPP_MIN_LOG_LEVEL', '2')
     os.environ.setdefault('MPLCONFIGDIR', str(run / 'matplotlib_cache'))
@@ -282,7 +292,7 @@ def train(args, run, records):
         # Vor dem Batchen mischen: sonst würden nur klassenweise Batches rotieren.
         train_ds = (train_raw.unbatch().cache().shuffle(total, seed=args.seed)
                     .batch(args.batch_size).prefetch(tf.data.AUTOTUNE))
-        model = make_model(tf, image_size, len(classes), architecture)
+        model = model_factory(tf, image_size, len(classes), architecture)
         model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=args.learning_rate),
                       loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=False),
                       metrics=['accuracy'])
@@ -326,6 +336,7 @@ def train(args, run, records):
 
 
 def main():
+    """Bereite einen neuen Lauf vor und starte gegebenenfalls das Training."""
     args = arguments()
     records = collect_images(args.input, args.groups_csv, args.group_by)
     run = args.output / datetime.now().strftime('%Y%m%d_%H%M%S_%f')

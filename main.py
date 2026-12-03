@@ -55,6 +55,7 @@ sys.path.append('./')
 
 
 def show_image(im):
+    """Zeige ein Bild, sofern die Debug-Ausgabe aktiviert ist."""
     if not show_debug_images:
         return
     plt.figure(figsize=(8, 6))
@@ -64,6 +65,7 @@ def show_image(im):
 
 
 def estimate_background_rgb(im, border_fraction=0.08):
+    """Schätze die Hintergrundfarbe aus den Randpixeln eines Bildes."""
     h, w = im.shape[:2]
     by = max(1, int(h * border_fraction))
     bx = max(1, int(w * border_fraction))
@@ -78,6 +80,7 @@ def estimate_background_rgb(im, border_fraction=0.08):
 
 
 def save_combined_region(fn, masked_image, regions, outputpath, min_num_pixels):
+    """Speichere die gemeinsame Bounding Box relevanter Regionen als Ausschnitt."""
     relevant_regions = [region for region in regions if region.area >= min_num_pixels]
     if not relevant_regions:
         return 0
@@ -95,6 +98,7 @@ def save_combined_region(fn, masked_image, regions, outputpath, min_num_pixels):
 
 
 def build_mask_for_background(im_hsv, bg_rgb, object_kind='wallball'):
+    """Erzeuge abhängig von Hintergrund und Geräteklasse eine Vordergrundmaske."""
     hue_channel = im_hsv[:, :, 0]
     saturation_channel = im_hsv[:, :, 1]
     value_channel = im_hsv[:, :, 2]
@@ -148,6 +152,7 @@ def build_mask_for_background(im_hsv, bg_rgb, object_kind='wallball'):
 
 
 def process_image(fn, outputpath_Ausschnitte):
+    """Extrahiere und speichere den Ausschnitt einer einzelnen Aufnahme."""
     print(f'Verarbeite: {fn}')
     object_kind = fn.parent.name.lower()
     is_weight = object_kind in {'kettlebell', 'dumbbell', 'dumbbells'}
@@ -258,6 +263,7 @@ def process_image(fn, outputpath_Ausschnitte):
 
 
 def main():
+    """Verarbeite alle gefundenen Aufnahmen und gib eine Zusammenfassung aus."""
     outputpath_Ausschnitte = os.path.join(
         Ausgabepfad,
         'Ausschnitte'

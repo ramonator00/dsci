@@ -30,11 +30,13 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
 def intOrNone(n):
+    """Wandle einen vorhandenen Wert in eine Ganzzahl um."""
     if n is None:
         return None
     else: return int(n)
 
 def load_file(imstr):
+    """Lade ein Bild und vereinheitliche die Anzahl der Farbkanäle."""
     im = plt.imread(imstr)
     if len(im.shape)==2:
         im = np.stack((im,)*3, axis=-1)
@@ -200,6 +202,7 @@ def create_masked_image(im,mask):
     return masked_image
 
 def extract_regions(label_img,masked_image,fraction_of_rows_to_remove=0,fraction_of_cols_to_remove=0):
+    """Schneide die Bounding Boxes der markierten Regionen aus."""
     regions = regionprops(label_img,intensity_image=masked_image)
     Nrows,Ncols=masked_image.shape[:2]
     region_images_list=[]
@@ -216,6 +219,7 @@ def extract_regions(label_img,masked_image,fraction_of_rows_to_remove=0,fraction
     return region_images_list,regions
     
 def show_extracted_regions(regionlist,axlist=None,fig=None):
+    """Zeige die ausgeschnittenen Regionen in einer Abbildung."""
     n=len(regionlist)
     if axlist is not None:
         assert n==len(axlist),'axlist and regionlist must have the same length'
@@ -331,6 +335,7 @@ def debug_extraction(im):
     return fig
 
 def compute_bb(props):
+    """Ermittle Bounding Box und Orientierung einer Region."""
     y0, x0 = props.centroid
     orientation = props.orientation
     x1 = x0 + math.cos(orientation) * 0.5 * props.axis_minor_length
@@ -347,6 +352,7 @@ def compute_bb(props):
 
 
 def show_region(region,ax=None):
+    """Zeichne Bounding Box und Orientierung einer Region."""
     bx,by,minr,maxr,minc,maxc,orientation = compute_bb(region)
     angle = 180*orientation/np.pi
 
@@ -360,6 +366,7 @@ def show_region(region,ax=None):
 
 
 def mark_regions_in_masked_image(regions,masked_image,image1=None,axlist=None):
+    """Visualisiere die erkannten Regionen auf dem maskierten Bild."""
     if image1 is None:
         axlist[0].imshow(masked_image)
         axlist[0].set_title('original')
@@ -382,6 +389,7 @@ def mark_regions_in_masked_image(regions,masked_image,image1=None,axlist=None):
 
 def write_config_file(fraction_of_rows_to_remove,fraction_of_cols_to_remove,hue_threshold,saturation_threshold,value_threshold,erosion_size,dilation_size,minimum_number_of_pixels,preprocessing_resolution,output_path,imgfns,write_summary_file,fn='learning_city_lab.config'):
 
+    """Schreibe die verwendeten Extraktionsparameter in eine Konfigurationsdatei."""
     output_path = os.path.abspath(output_path)
 
     path_set = set([os.path.dirname(fn) for fn in imgfns])
@@ -452,6 +460,7 @@ def process_file(fn,fraction_of_rows_to_remove=0,fraction_of_cols_to_remove=0,
     return continue_the_loop
 
 def parse_arguments():
+    """Lies die Optionen des eigenständigen Extraktionsprogramms."""
     parser = argparse.ArgumentParser(description=r"""Dieses Kommandozeilenprogramm nimmt eine oder mehrere Bilddateien ("imgfns"), lokalisiert darin die Objekte vor dunklem Hintergrund und schreibt die Bildausschnitte in den Ausgabepfad (Option -o). Die Ausschnitte_first_try landen in <Ausgabepfad>/Ausschnitte_first_try/, die verwendeten Parameter werden als <Ausgabepfad>/object_extraction.config protokolliert.
 
 Beispiele:
@@ -490,6 +499,7 @@ formatter_class=argparse.RawTextHelpFormatter)
     return args
 
 def process_arguments(args):
+    """Bereite Eingabedateien und Extraktionsparameter aus den Optionen vor."""
     yta = args.yes_to_all
     outputpath= args.output
     outputpath_Ausschnitte = os.path.join(outputpath, 'Ausschnitte_first_try')
@@ -530,6 +540,7 @@ def process_arguments(args):
     return imgfns,kwargs
 
 def main(imgfns,kwargs):
+    """Verarbeite die Bilddateien seriell oder mit mehreren Prozessen."""
     if kwargs['num_cores']>1:
         with Pool(kwargs['num_cores']) as p:
             # partial erstellt eine Funktion mit einem einzigen Argument, dem Dateinamen
