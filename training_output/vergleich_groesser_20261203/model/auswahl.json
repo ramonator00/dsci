@@ -1,0 +1,4 @@
+{
+  "Architektur": "standard",
+  "Kriterium": "val_macro_f1, dann val_loss"
+}

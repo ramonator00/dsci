@@ -1,0 +1,2 @@
+Architektur,Parameter,Epochen,val_loss,accuracy,macro_f1,bilder
+standard,360099,40,0.00033861619886010885,1.0,1.0,23

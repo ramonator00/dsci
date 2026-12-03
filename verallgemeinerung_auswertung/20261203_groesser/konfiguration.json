@@ -1,0 +1,14 @@
+{
+  "tensorflow": "2.20.0",
+  "eingabe": "vollständige Originalbilder ohne Freistellung",
+  "bildformat": "RGB 64x64, bilineare Skalierung",
+  "evaluation": "13 eindeutig zuordenbare Bilder; 2 zusätzliche nicht eindeutige oder unbekannte Bilder; kb.jpeg und kb-1.jpeg anhand Bildinhalt als Kurzhanteln eingeordnet",
+  "klassenreihenfolge": [
+    "dumbbells",
+    "kettlebell",
+    "wallball"
+  ],
+  "modelle": {
+    "groesser_mit": "training_output/vergleich_groesser_mehr_parameter_20261203/model/model_Fitness_standard.keras"
+  }
+}

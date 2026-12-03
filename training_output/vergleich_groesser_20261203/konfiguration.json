@@ -1,0 +1,24 @@
+{
+  "input": "/Users/ramona/dev/objekterkennung/Ausschnitte",
+  "output": "/Users/ramona/dev/objekterkennung/training_output",
+  "groups_csv": null,
+  "group_by": "aufnahme",
+  "epochs": 40,
+  "batch_size": 32,
+  "image_size": 64,
+  "learning_rate": 0.001,
+  "test_share": 0.2,
+  "validation_share": 0.2,
+  "seed": 42,
+  "architectures": [
+    "standard"
+  ],
+  "early_stopping": false,
+  "patience": 10,
+  "evaluate_test": false,
+  "prepare_only": false,
+  "modellvariante": "groesser_vier_conv",
+  "augmentation": true,
+  "vergleichslauf": "/Users/ramona/dev/objekterkennung/training_output/20261101_095436_461462",
+  "hinweis": "standard als interner Schleifenschluessel; Modell ist groesser_vier_conv"
+}
