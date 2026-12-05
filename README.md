@@ -58,13 +58,14 @@ Die ursprüngliche automatisierte Auswahl erfolgte pro Lauf nach Macro-F1 und be
 | [`Ausschnitte/`](Ausschnitte/) | Freigestellte Eingabebilder |
 | [`main.py`](main.py), [`object_extraction.py`](object_extraction.py) | Objektfreistellung |
 | [`fitness_training.py`](fitness_training.py) | Datensplit und Training der Standard- und kleinen Architektur |
+| [`auswertung_train_test.py`](auswertung_train_test.py), [`auswertung_verallgemeinerung.py`](auswertung_verallgemeinerung.py) | Gemeinsame Auswertungsfunktionen für die gespeicherten Läufe |
 | Unterrichtsnotebook `giraffenpuzzle-training.ipynb` | Grundlage der Implementierung; die Notebook-Datei liegt derzeit nicht im Projektordner |
 | [`training_output/`](training_output/) | Konfigurationen, Modellgewichte, Verläufe und Auswertungen |
 | [`verallgemeinerung/`](verallgemeinerung/) | Zusätzliche Bilder für die Untersuchung anderer Eingabebedingungen |
 | [`verallgemeinerung_auswertung/`](verallgemeinerung_auswertung/) | Vorhersagen und Auswertungsskripte für die zusätzlichen Bilder |
 | [`TRAINING.md`](TRAINING.md) | Weitere Hinweise zum Trainingsskript |
 
-Das grössere Modell wurde mit einem [separaten Skript](training_output/vergleich_groesser_mehr_parameter_20261203/trainieren.py) trainiert. Historische Konfigurationen und CSV-Dateien enthalten teilweise lokale Pfade.
+Das grössere Modell wurde mit einem [separaten Skript](training_output/vergleich_groesser_mehr_parameter_20261203/trainieren.py) trainiert. Historische Konfigurationen und CSV-Dateien enthalten teilweise lokale Pfade. Beim erneuten Ausführen der Auswertungsskripte werden die Ergebnisdateien im jeweiligen Auswertungsordner überschrieben.
 
 ## Training erneut ausführen
 
